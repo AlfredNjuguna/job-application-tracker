@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>{% block title %}Job Application Tracker{% endblock title %}</title>
+
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+              rel="stylesheet"
+              integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+              crossorigin="anonymous">
+
+        <!-- Custom CSS -->
+        <style>
+            body {
+                background-color: #f3f4f0;
+                color: #343a40;
+                font-family: Arial, sans-serif;
+            }
+
+            h2 {
+                font-weight: 600;
+                margin-bottom: 20px;
+            }
+
+            .dashboard {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 20px;
+                margin: 25px 0;
+            }
+
+            .card {
+                flex: 1 1 160px;
+                padding: 22px;
+                border: none;
+                border-radius: 10px;
+                text-align: center;
+                background-color: white;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+                transition: transform 0.2s ease;
+            }
+
+            .card:hover {
+                transform: translateY(-4px);
+            }
+
+            .card h3 {
+                font-size: 15px;
+                color: #6c757d;
+            }
+
+            .card p {
+                font-size: 30px;
+                font-weight: bold;
+                margin-bottom: 0;
+            }
+
+            input, select, textarea {
+                padding: 10px;
+                border: 1px solid #ced4da;
+                border-radius: 6px;
+                margin: 5px 0 12px;
+                max-width: 100%;
+            }
+
+            button, .btn {
+                border-radius: 6px;
+            }
+
+            form {
+                margin-bottom: 20px;
+            }
+
+            .pagination-controls {
+                margin-top: 25px;
+            }
+
+            .btn-primary {
+                background-color: #f28c28;
+                border-color: #f28c28;
+            }
+
+            .btn-primary:hover {
+                background-color: #d97706;
+                border-color: #d97706;
+            }
+            
+        </style>
+    </head>
+
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" href="{% url 'applications:index' %}">
+                    JobTrack
+                </a>
+
+                <div>
+                    <a href="{% url 'applications:index' %}" class="btn btn-outline-light btn-sm">
+                        Dashboard
+                    </a>
+
+                    <a href="{% url 'applications:add_application' %}" class="btn btn-primary btn-sm">
+                        + Add Application
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container py-4">
+            {% block content %}
+            {% endblock content %}
+        </div>
+    </body>
+</html>

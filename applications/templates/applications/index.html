@@ -1,0 +1,97 @@
+{% extends 'applications/base.html' %}
+{% block title %}My Applications{% endblock title %}
+
+    {% block content %}
+        <h1>Jobs Applications Dashboard</h1>
+
+        <div class="dashboard">
+            <div class="card">
+                <h3>Total Applications</h3>
+                <p>{{total_applications}}</p>
+            </div>            
+
+            <div class="card">
+                <h3>Applied</h3>
+                <p>{{applied}}</p>
+            </div>
+
+            <div class="card">
+                <h3>Interview</h3>
+                <p>{{interview}}</p>
+            </div>
+
+            <div class="card">
+                <h3>Offered</h3>
+                <p>{{offered}}</p>
+            </div>
+
+            <div class="card">
+                <h3>Rejected</h3>
+                <p>{{rejected}}</p>
+            </div>
+        </div>    
+
+        <form method="GET">
+            <input type="text" name="q" placeholder="Search by company or job title..."
+            value="{{ query|default:'' }}">
+            <button type="submit">Search</button>
+
+        <select name="status">
+            <option value="">All Statuses</option>
+            {% for value, label in statuses %}
+                <option value="{{value}}" {% if request.GET.status == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}    
+        </select>
+
+        </form>
+
+        <a href="{% url 'applications:index' %}" class="btn btn-primary">
+            Clear Search
+        </a>
+        
+        <p></p>        
+
+        <a href="{% url 'applications:add_application' %}" class="btn btn-primary">
+            Add New Application
+        </a>       
+
+        <h1>My Job Applications:</h1>
+
+        {% for application in applications %}
+            <p>{{application.company}} - {{application.title}} - {{application.date_applied}} - {{application.get_status_display}}</p>
+            
+            <a href="{% url 'applications:edit_application' application.id %}" class="btn btn-primary">
+                Edit Application
+            </a>
+
+            <a href="{% url 'applications:delete_application' application.id %}" class="btn btn-primary">
+                Delete Application
+            </a>
+
+        {% empty %}
+            <p>No Job applications have been added yet.</p>
+        {% endfor %} 
+        
+        <div class="pagination-controls d-flex align-items-center gap-3">
+
+           {% if applications.has_previous %}
+            <a href="{% querystring page=applications.previous_page_number %}"
+                class="btn btn-outline-primary">
+                Previous
+            </a>
+            {% endif %}
+
+        <span>
+            Page {{ applications.number }} of {{ applications.paginator.num_pages }}
+        </span>
+
+        {% if applications.has_next %}
+            <a href="{% querystring page=applications.next_page_number %}"
+            class="btn btn-outline-primary">
+            Next
+            </a>
+        {% endif %}
+
+        </div>
+
+    {% endblock content %}    
